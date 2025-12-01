@@ -1,0 +1,617 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #ffffff;
+  color: #333;
+  width: 500px;
+  max-width: 500px;
+  min-height: 400px;
+  max-height: 600px;
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+}
+
+.main-layout {
+  display: flex;
+  flex-direction: row;
+  height: calc(100vh - 80px);
+  max-height: 520px;
+  overflow: hidden;
+}
+
+header {
+  text-align: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e0e0e0;
+  flex-shrink: 0;
+}
+
+header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #666;
+  font-weight: 400;
+}
+
+/* Conversations Sidebar */
+.conversations-sidebar {
+  width: 150px;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  background: #fafafa;
+  flex-shrink: 0;
+}
+
+.sidebar-header {
+  padding: 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.new-conv-btn {
+  width: 100%;
+  padding: 8px 12px;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.new-conv-btn:hover {
+  background: #357abd;
+}
+
+.conversations-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.conversation-item {
+  padding: 10px 8px;
+  margin-bottom: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background-color 0.2s;
+  word-wrap: break-word;
+  position: relative;
+}
+
+.conversation-item:hover {
+  background: #e8e8e8;
+}
+
+.conversation-item.active {
+  background: #e3f2fd;
+  font-weight: 500;
+}
+
+.conversation-item-title {
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.conversation-item-time {
+  font-size: 10px;
+  color: #999;
+}
+
+.conversation-item-delete {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.conversation-item:hover .conversation-item-delete {
+  opacity: 1;
+}
+
+.conversation-item-delete:hover {
+  color: #c62828;
+}
+
+/* Main Chat Area */
+.chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.chat-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.memory-indicator {
+  font-size: 16px;
+  cursor: help;
+}
+
+.chat-messages {
+  flex: 0 1 auto;
+  overflow-y: auto;
+  margin-bottom: 12px;
+  padding: 8px 0;
+  min-height: 100px;
+  max-height: 200px;
+}
+
+.message {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.message.user {
+  background: #e3f2fd;
+  margin-left: 20px;
+}
+
+.message.assistant {
+  background: #f5f5f5;
+  margin-right: 20px;
+}
+
+.message-time {
+  font-size: 10px;
+  color: #999;
+  margin-top: 4px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.input-section label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+}
+
+#topic-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  resize: none;
+  min-height: 60px;
+  max-height: 100px;
+  transition: border-color 0.2s;
+}
+
+#topic-input:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+#topic-input::placeholder {
+  color: #999;
+}
+
+.button-section {
+  width: 100%;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 12px 20px;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.primary-btn:hover {
+  background: #357abd;
+}
+
+.primary-btn:active {
+  transform: scale(0.98);
+}
+
+.primary-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.status-section {
+  min-height: 40px;
+  flex-shrink: 0;
+}
+
+.status-text {
+  font-size: 12px;
+  color: #666;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #f5f5f5;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.status-text.success {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-text.error {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.status-text.info {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.status-text:empty {
+  display: none;
+}
+
+.version-section {
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.version-display {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a90e2;
+  text-align: center;
+  padding: 6px 12px;
+  background: #e3f2fd;
+  border-radius: 4px;
+}
+
+.preferences-section {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 12px;
+  flex-shrink: 0;
+  margin-bottom: 8px;
+}
+
+.preferences-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #f5f5f5;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+  transition: background-color 0.2s;
+}
+
+.preferences-toggle:hover {
+  background: #e8e8e8;
+}
+
+.toggle-icon {
+  font-size: 10px;
+  color: #999;
+}
+
+.preferences-panel {
+  margin-top: 12px;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.pref-group {
+  margin-bottom: 12px;
+}
+
+.pref-group:last-of-type {
+  margin-bottom: 16px;
+}
+
+.pref-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.pref-group input[type="text"],
+.pref-group textarea,
+.pref-group select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.pref-group input[type="text"]:focus,
+.pref-group textarea:focus,
+.pref-group select:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+.pref-group textarea {
+  resize: vertical;
+  min-height: 50px;
+}
+
+.pref-group input[type="checkbox"] {
+  margin-right: 6px;
+  cursor: pointer;
+}
+
+.pref-group label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.secondary-btn {
+  width: 100%;
+  padding: 8px 16px;
+  background: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.secondary-btn:hover {
+  background: #5a6268;
+}
+
+/* ------------------------------------------------------------------
+   Layout refinements and responsive/resizable behavior overrides
+   ------------------------------------------------------------------ */
+
+:root {
+  /* Popup sizing variables used for the resizable frame */
+  --popup-min-width: 360px;
+  --popup-max-width: 720px;
+  --popup-min-height: 400px;
+  --popup-max-height: 720px;
+}
+
+body {
+  /* Override base sizing so the popup can be resized from 3 sides */
+  width: 500px;
+  min-width: var(--popup-min-width);
+  max-width: var(--popup-max-width);
+  min-height: var(--popup-min-height);
+  max-height: var(--popup-max-height);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Title bar / header
+   - Height is mainly controlled by padding and font-size.
+   - To adjust overall header height, tweak:
+     - header padding (vertical) below
+     - header h1 font-size
+     - .subtitle font-size and margins
+   - For a more compact header: reduce padding and font sizes slightly.
+   - For a taller header: increase padding and font sizes. */
+header {
+  text-align: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e0e0e0;
+  flex-shrink: 0;
+}
+
+header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 2px;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #666;
+  font-weight: 400;
+}
+
+.main-layout {
+  /* Slightly shorter to account for the more compact header */
+  height: calc(100vh - 64px);
+  max-height: 520px;
+  overflow: hidden;
+}
+
+/* Chat header actions: history toggle + memory icon */
+.chat-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.memory-indicator {
+  font-size: 16px;
+  cursor: help;
+}
+
+.icon-button {
+  border: 1px solid #d0d0d0;
+  background: #f7f7f7;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 11px;
+  color: #555;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.icon-button:hover {
+  background: #ececec;
+}
+
+/* Input row: textarea + inline send button */
+.input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.chat-textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  resize: none;
+  min-height: 60px;
+  max-height: 100px;
+  transition: border-color 0.2s;
+  flex: 1 1 auto;
+}
+
+.chat-textarea:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+.chat-textarea::placeholder {
+  color: #999;
+}
+
+.primary-btn {
+  padding: 10px 16px;
+}
+
+.primary-btn-inline {
+  width: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.chat-messages {
+  min-height: 100px;
+  max-height: 200px;
+}
+
+/* History collapsed state: hide sidebar and let chat take full width */
+.history-collapsed .conversations-sidebar {
+  display: none;
+}
+
+.history-collapsed .chat-main {
+  padding-left: 12px;
+}
+
+/* Resize handles: right, bottom, and corner */
+.resize-handle {
+  position: absolute;
+  background: transparent;
+  z-index: 10;
+}
+
+.resize-handle-right {
+  top: 0;
+  right: 0;
+  width: 6px;
+  height: 100%;
+  cursor: ew-resize;
+}
+
+.resize-handle-bottom {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.resize-handle-corner {
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  cursor: nwse-resize;
+}
+
+

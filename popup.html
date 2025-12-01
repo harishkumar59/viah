@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIAH — Video AI Helper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+  <body>
+  <div class="container">
+    <header>
+      <h1>VIAH</h1>
+      <p class="subtitle">Video AI Helper</p>
+    </header>
+    
+    <!-- Add history-collapsed by default to hide the sidebar on first open -->
+    <div class="main-layout history-collapsed" id="main-layout">
+      <!-- Conversations Sidebar -->
+      <aside class="conversations-sidebar" id="conversations-sidebar">
+        <div class="sidebar-header">
+          <button id="new-conversation-btn" class="new-conv-btn">+ New Chat</button>
+        </div>
+        <div class="conversations-list" id="conversations-list">
+          <!-- Conversations will be populated here -->
+        </div>
+      </aside>
+      
+      <!-- Main Chat Area -->
+      <main class="chat-main">
+        <div class="chat-header">
+          <h2 id="conversation-title">New Conversation</h2>
+          <div class="chat-header-actions">
+            <button 
+              id="history-toggle-btn" 
+              class="icon-button" 
+              type="button" 
+              title="Show or hide chat history"
+            >
+              ☰ History
+            </button>
+            <div class="memory-indicator" id="memory-indicator" style="display: none;" title="Agent has memory of this conversation">
+              🧠
+            </div>
+          </div>
+        </div>
+        
+        <div class="chat-messages" id="chat-messages">
+          <!-- Messages will be populated here -->
+        </div>
+        
+        <div class="version-section">
+          <div id="version-display" class="version-display" style="display: none;"></div>
+        </div>
+        
+        <div class="input-section">
+          <label for="topic-input">Enter your topic or message:</label>
+          <div class="input-row">
+            <textarea 
+              id="topic-input" 
+              class="chat-textarea"
+              placeholder="e.g., Create a video about coffee making, or ask me about your preferences..."
+              rows="3"
+            ></textarea>
+            <!-- This is the primary send / enter button; logic remains identical -->
+            <button id="generate-btn" class="primary-btn primary-btn-inline" type="button">
+              Send
+            </button>
+          </div>
+        </div>
+      
+      <div class="preferences-section">
+        <div id="preferences-toggle" class="preferences-toggle">
+          <span>⚙️ Preferences</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div id="preferences-panel" class="preferences-panel" style="display: none;">
+          <div class="pref-group">
+            <label for="pref-duration">Video Duration:</label>
+            <select id="pref-duration">
+              <option value="">Any</option>
+              <option value="15s">15 seconds</option>
+              <option value="30s">30 seconds</option>
+              <option value="60s">1 minute</option>
+              <option value="2min">2 minutes</option>
+              <option value="5min">5 minutes</option>
+            </select>
+          </div>
+          
+          <div class="pref-group">
+            <label for="pref-style">Preferred Style:</label>
+            <input type="text" id="pref-style" placeholder="e.g., fast-paced vlog, cinematic">
+          </div>
+          
+          <div class="pref-group">
+            <label for="pref-pacing">Pacing:</label>
+            <select id="pref-pacing">
+              <option value="">Any</option>
+              <option value="fast">Fast</option>
+              <option value="medium">Medium</option>
+              <option value="slow">Slow</option>
+            </select>
+          </div>
+          
+          <div class="pref-group">
+            <label for="pref-color">Color Grading:</label>
+            <select id="pref-color">
+              <option value="">Any</option>
+              <option value="warm">Warm</option>
+              <option value="cool">Cool</option>
+              <option value="vibrant">Vibrant</option>
+              <option value="muted">Muted</option>
+              <option value="natural">Natural</option>
+            </select>
+          </div>
+          
+          <div class="pref-group">
+            <label>
+              <input type="checkbox" id="pref-subtitles">
+              Include Subtitles
+            </label>
+          </div>
+          
+          <div class="pref-group">
+            <label for="pref-style-notes">Style Notes:</label>
+            <textarea 
+              id="pref-style-notes" 
+              placeholder="Additional style preferences..."
+              rows="2"
+            ></textarea>
+          </div>
+          
+          <button id="save-preferences-btn" class="secondary-btn">Save Preferences</button>
+        </div>
+      </div>
+        <div class="status-section">
+          <div id="status-text" class="status-text"></div>
+        </div>
+      </main>
+    </div>
+  
+  <!-- Resize handles: right, bottom, and bottom-right corner -->
+  <div class="resize-handle resize-handle-right" id="resize-handle-right"></div>
+  <div class="resize-handle resize-handle-bottom" id="resize-handle-bottom"></div>
+  <div class="resize-handle resize-handle-corner" id="resize-handle-corner"></div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
+

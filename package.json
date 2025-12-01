@@ -1,0 +1,23 @@
+{
+  "name": "viah",
+  "version": "1.0.0",
+  "description": "VIAH — Video AI Helper Chrome Extension",
+  "scripts": {
+    "build": "tsc && npm run copy",
+    "copy": "node scripts/copy-files.js",
+    "watch": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "chrome-extension",
+    "ai",
+    "video-generation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "typescript": "^5.3.3"
+  }
+}
+
